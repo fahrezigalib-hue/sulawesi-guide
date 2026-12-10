@@ -1,0 +1,27 @@
+// Guide data for Sulawesi Guide. Prices are visitor estimates in IDR (2026),
+// stated as estimates everywhere they are shown. No booking, no payment.
+export const PLACES = [
+  { id: "losari", name: "Losari Beach (Pantai Losari)", area: "Makassar waterfront", kind: "sight", hours: "Open 24h; best at sunset", durationH: 1.5, costIdr: 0, tags: ["sunset", "waterfront", "free", "food stalls"], blurb: "Makassar's famous waterfront promenade and sunset spot, lined with pisang epe stalls in the evening." },
+  { id: "fort-rotterdam", name: "Fort Rotterdam (Benteng Rotterdam)", area: "Central Makassar", kind: "sight", hours: "08:00-18:00", durationH: 2, costIdr: 20000, tags: ["history", "museum", "dutch fort"], blurb: "17th-century Dutch fort, now the La Galigo Museum; the best single stop for Makassar's history." },
+  { id: "samalona", name: "Samalona Island", area: "Boat from Losari / Kayu Bangkoa pier", kind: "day trip", hours: "Boats 07:00-16:00", durationH: 5, costIdr: 350000, tags: ["island", "snorkeling", "beach", "boat"], blurb: "Small white-sand island 20-30 minutes by boat; snorkeling gear and gazebos for rent. Boat charter is the main cost." },
+  { id: "rammang", name: "Rammang-Rammang Karst Village", area: "Maros, ~1.5h from Makassar", kind: "day trip", hours: "07:00-17:00", durationH: 6, costIdr: 250000, tags: ["karst", "river boat", "village", "nature"], blurb: "Limestone karst towers and a river boat ride through rice fields to a quiet village; combine with Leang-Leang prehistoric caves." },
+  { id: "bantimurung", name: "Bantimurung Waterfall & Butterfly Park", area: "Maros, ~1h from Makassar", kind: "day trip", hours: "08:00-17:00", durationH: 4, costIdr: 75000, tags: ["waterfall", "butterflies", "family", "nature"], blurb: "Wide waterfall in a national park famous for butterflies; easy half-day trip from the city." },
+  { id: "malino", name: "Malino Highlands", area: "Gowa, ~2h from Makassar", kind: "day trip", hours: "Day trip", durationH: 8, costIdr: 300000, tags: ["mountains", "cool air", "pine forest", "tea"], blurb: "Cool highland town with pine forests, tea gardens and waterfalls; Makassar's classic weekend escape." },
+  { id: "tanjung-bira", name: "Tanjung Bira Beach", area: "Bulukumba, ~5-6h from Makassar", kind: "overnight", hours: "Overnight trip", durationH: 24, costIdr: 700000, tags: ["beach", "white sand", "snorkeling", "phinisi boats"], blurb: "Powder-white sand and clear water; near the phinisi boat-building village of Tana Beru. Needs an overnight stay." },
+  { id: "trans-studio", name: "Trans Studio Makassar", area: "Tanjung Bunga", kind: "sight", hours: "10:00-21:00", durationH: 4, costIdr: 250000, tags: ["theme park", "family", "indoor"], blurb: "Large indoor theme park; a rainy-day option, especially with kids." },
+  { id: "somba-opu", name: "Somba Opu Fort & Miniature Houses", area: "Barombong, south Makassar", kind: "sight", hours: "08:00-17:00", durationH: 2, costIdr: 15000, tags: ["history", "culture", "traditional houses"], blurb: "Rebuilt Gowa kingdom fort with traditional houses of South Sulawesi's regions in one park." },
+  { id: "akkarena", name: "Akkarena Beach", area: "Tanjung Bunga", kind: "sight", hours: "06:00-19:00", durationH: 2.5, costIdr: 30000, tags: ["beach", "sunset", "family"], blurb: "Managed city beach with food stalls and sunset views, calmer than Losari." }
+];
+
+export const FOODS = [
+  { id: "coto", name: "Coto Makassar", area: "Citywide; famous stalls on Jl. Nusantara & Jl. Gagak", costIdr: 35000, tags: ["beef soup", "signature", "spicy optional"], blurb: "Slow-cooked beef and offal soup with ground peanuts and spices, eaten with ketupat rice cakes. Makassar's signature dish." },
+  { id: "konro", name: "Konro Bakar / Sop Konro", area: "Jl. Gunung Lompobattang (Karebosi area)", costIdr: 60000, tags: ["beef ribs", "grilled", "signature"], blurb: "Beef ribs grilled with peanut sauce, or served in a dark spiced soup. Rich and filling." },
+  { id: "pallubasa", name: "Pallubasa", area: "Jl. Serigala area", costIdr: 40000, tags: ["beef soup", "coconut", "signature"], blurb: "Beef soup thickened with toasted coconut, often topped with a raw egg yolk; coto's richer cousin." },
+  { id: "pisang-epe", name: "Pisang Epe", area: "Losari Beach stalls, evenings", costIdr: 20000, tags: ["banana", "dessert", "street food", "sunset"], blurb: "Pressed grilled banana with palm-sugar sauce; the classic Losari sunset snack." },
+  { id: "seafood", name: "Grilled Seafood (Ikan Bakar)", area: "Jl. Ujung Pandang & Losari area", costIdr: 120000, tags: ["seafood", "grilled fish", "dinner"], blurb: "Choose your fish, crab or prawns and have them grilled over coconut husks; priced by weight." },
+  { id: "mie-titi", name: "Mie Titi", area: "Citywide Chinese-Makassar restaurants", costIdr: 45000, tags: ["crispy noodles", "chinese-makassar"], blurb: "Crispy fried noodles under a thick savoury sauce with seafood and vegetables." },
+  { id: "sop-saudara", name: "Sop Saudara", area: "Pangkep style, found citywide", costIdr: 35000, tags: ["beef soup", "rice vermicelli"], blurb: "Clear spiced beef soup with vermicelli, potato cake and a hint of milk; lighter than coto." },
+  { id: "es-pallu-butung", name: "Es Pallu Butung", area: "Dessert stalls citywide", costIdr: 15000, tags: ["dessert", "banana", "cold"], blurb: "Banana in coconut-milk porridge over shaved ice with red syrup; the cool-down after spicy food." }
+];
+
+export const fmtIdr = (n) => "Rp " + Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sulawesi Guide — an open agentic website</title>
+<meta name="description" content="A multi-agent travel concierge for Makassar and South Sulawesi, published as an open agentic website: public agent-manifest.json + network definition, browser runtime, your own LLM key.">
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<header class="hero">
+  <p class="kicker">Open Agentic Web · MVP profile 0.3</p>
+  <h1>Sulawesi Guide</h1>
+  <p class="sub">A team of travel agents that lives on this page. The concierge delegates to sights, food and budget specialists, and together they build your Makassar itinerary — right here, in your browser, with your own LLM key.</p>
+  <p class="badges">
+    <a href="./agent-manifest.json">agent-manifest.json</a>
+    <a href="./sulawesi_guide.network.json">sulawesi_guide.network.json</a>
+    <a href="./links.json">links.json</a>
+  </p>
+</header>
+
+<main>
+  <section class="panel" id="guide-panel">
+    <h2>Guide</h2>
+    <div id="places" class="cards"></div>
+    <h3>Eat</h3>
+    <div id="foods" class="cards"></div>
+  </section>
+
+  <aside class="panel" id="side">
+    <section id="itinerary-box">
+      <h2>Your itinerary</h2>
+      <ul id="itinerary"><li class="empty">Nothing yet — ask the concierge to add a place.</li></ul>
+      <p id="itinerary-total"></p>
+    </section>
+
+    <section id="assistant">
+      <h2>Ask Sulawesi Guide</h2>
+      <div id="chat" aria-live="polite"></div>
+      <div id="samples"></div>
+      <form id="ask-form">
+        <input id="ask-input" type="text" placeholder="e.g. I have one day in Makassar. What should I see?" autocomplete="off">
+        <button type="submit">Ask</button>
+      </form>
+      <details id="settings">
+        <summary>⚙ AI model settings (bring your own key)</summary>
+        <p class="hint">Your key stays in this browser (localStorage) and is sent only to the router you choose. Without a key, the agents answer offline from the guide data.</p>
+        <label>Router base URL <input id="llm-base" type="url" placeholder="https://api.otari.ai/api/v1"></label>
+        <label>Model <input id="llm-model" type="text" placeholder="alibaba/qwen3.8-flash"></label>
+        <label>API key <input id="llm-key" type="password" placeholder="sk-…"></label>
+        <div class="row">
+          <button id="llm-save" type="button">Save and start</button>
+          <button id="llm-clear" type="button">Delete key</button>
+        </div>
+        <p id="llm-status" class="hint"></p>
+      </details>
+      <h3>Agent trace</h3>
+      <ol id="trace" class="trace"></ol>
+    </section>
+  </aside>
+</main>
+
+<footer>
+  <p>Built for the Open Agentic Web Challenge. Prices are estimates. This site cannot book or take payment. Source and spec notes in the repository README.</p>
+</footer>
+
+<dialog id="confirm-dialog">
+  <h3>Confirm change</h3>
+  <p id="confirm-text"></p>
+  <div class="row">
+    <button id="confirm-yes" type="button">Confirm</button>
+    <button id="confirm-no" type="button">Cancel</button>
+  </div>
+</dialog>
+
+<script type="module" src="./app.js"></script>
+</body>
+</html>
