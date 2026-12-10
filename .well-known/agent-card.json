@@ -1,0 +1,1 @@
+{"description":"Multi-agent travel concierge for Makassar and South Sulawesi, published as an open agentic website (MVP profile 0.3).","name":"Sulawesi Guide","networks":[{"definition":"../sulawesi_guide.network.json","front_man":"sulawesi_concierge","manifest":"../agent-manifest.json","name":"sulawesi_guide"}],"url":"./"}
