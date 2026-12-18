@@ -39,17 +39,17 @@
       <div id="chat" aria-live="polite"></div>
       <div id="samples"></div>
       <form id="ask-form">
-        <input id="ask-input" type="text" placeholder="e.g. I have one day in Makassar. What should I see?" autocomplete="off">
-        <button type="submit">Ask</button>
+        <input id="ask-input" type="text" data-agent-check="input" placeholder="e.g. I have one day in Makassar. What should I see?" autocomplete="off">
+        <button type="submit" data-agent-check="send">Ask</button>
       </form>
       <details id="settings">
         <summary>⚙ AI model settings (bring your own key)</summary>
         <p class="hint">Your key stays in this browser (localStorage) and is sent only to the router you choose. Without a key, the agents answer offline from the guide data.</p>
-        <label>Router base URL <input id="llm-base" type="url" placeholder="https://api.otari.ai/api/v1"></label>
-        <label>Model <input id="llm-model" type="text" placeholder="alibaba/qwen3.8-flash"></label>
-        <label>API key <input id="llm-key" type="password" placeholder="sk-…"></label>
+        <label>Router base URL <input id="llm-base" type="url" value="https://api.otari.ai/api/v1" placeholder="https://api.otari.ai/api/v1"></label>
+        <label>Model <input id="llm-model" type="text" value="alibaba/qwen3.8-flash" placeholder="alibaba/qwen3.8-flash"></label>
+        <label>API key <input id="llm-key" type="password" data-agent-check="key" placeholder="sk-…"></label>
         <div class="row">
-          <button id="llm-save" type="button">Save and start</button>
+          <button id="llm-save" type="button" data-agent-check="key-save">Save and start</button>
           <button id="llm-clear" type="button">Delete key</button>
         </div>
         <p id="llm-status" class="hint"></p>
