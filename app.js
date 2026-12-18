@@ -153,8 +153,12 @@ $("#ask-form").addEventListener("submit", (e) => {
   ask(v);
 });
 $("#llm-save").onclick = () => {
-  const cfg = { baseUrl: $("#llm-base").value.trim(), model: $("#llm-model").value.trim(), key: $("#llm-key").value.trim() };
-  if (!cfg.baseUrl || !cfg.model || !cfg.key) { $("#llm-status").textContent = "Fill router URL, model and key first."; return; }
+  const cfg = {
+    baseUrl: $("#llm-base").value.trim() || "https://api.otari.ai/api/v1",
+    model: $("#llm-model").value.trim() || "alibaba/qwen3.8-flash",
+    key: $("#llm-key").value.trim()
+  };
+  if (!cfg.key) { $("#llm-status").textContent = "Add your API key first (router and model have defaults)."; return; }
   localStorage.setItem("sulawesi-guide-llm", JSON.stringify(cfg));
   $("#llm-key").value = "";
   $("#llm-status").textContent = `Saved. LLM mode: ${cfg.model} via ${cfg.baseUrl}.`;
